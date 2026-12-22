@@ -1,0 +1,44 @@
+# DeepFER: tested environment (Python 3.13.5, Windows 11, PyTorch 2.14.1 + CUDA 13.0)
+#
+# Install PyTorch first, then the rest:
+#   pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cpu
+#   pip install -r requirements.txt
+#
+# For an NVIDIA GPU use .../whl/cu130 instead of .../whl/cpu. The reported timings come from
+# an RTX 5060 with that build.
+#
+# The pretrained MobileNetV3-Small ImageNet weights are downloaded automatically by
+# torchvision on first use (~10 MB) into the project-local .cache/torch/ directory.
+
+# --- deep learning ---
+torch==2.14.1
+torchvision==0.29.1
+
+# --- data, metrics and image I/O ---
+numpy==2.5.5
+pandas==3.1.2
+scikit-learn==1.10.0
+scipy==1.18.1
+joblib==1.6.0
+tqdm==4.70.2
+pillow==13.0.0
+opencv-python==4.11.0.86         # the recorded run used the headless build; the GUI build adds the window that realtime_webcam.py needs
+
+# --- visualisation ---
+matplotlib==3.11.2
+seaborn==0.13.2
+
+# --- notebook execution ---
+nbformat==5.11.1
+nbconvert==7.18.0
+nbclient==0.11.0
+ipykernel==7.4.0
+jupyter-client==8.10.0
+
+# --- report and slides ---
+python-docx==1.2.0
+python-pptx==1.0.2
+pypdf==7.4.2
+markdown==3.11.4
+lxml==6.2.1
+pymupdf==1.26.7

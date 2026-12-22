@@ -1,0 +1,163 @@
+{
+  "headline": {
+    "selected": "DeepFER-CNN + augmentation",
+    "test_accuracy": 0.6354373054061704,
+    "test_macro_f1": 0.5385251537603819,
+    "test_weighted_f1": 0.622871408789923,
+    "clean_test_accuracy": 0.6269201520912547,
+    "clean_test_macro_f1": 0.5115393383353474,
+    "ensemble_test_accuracy": 0.6255307104443816,
+    "ensemble_test_macro_f1": 0.5309894864304613,
+    "majority_test_accuracy": 0.25827908293235213,
+    "hog_test_accuracy": 0.4650438720634022,
+    "cnn_test_accuracy": 0.6354373054061704,
+    "test_n": 7066,
+    "clean_n": 6575,
+    "seen_n": 491,
+    "ece": 0.015455119524803801,
+    "test_accuracy_ci": [
+      0.6243985281630342,
+      0.6463345598641381
+    ],
+    "test_macro_f1_ci": [
+      0.5234540614348058,
+      0.5528870796281597
+    ],
+    "gpu_e2e_ms": 12.932699999510078,
+    "gpu_fps": 77.32337408568067,
+    "cpu_e2e_ms": 15.064500001244596,
+    "cpu_fps": 66.38122738341015,
+    "robustness_worst": {
+      "dark": -2.0499999999999963,
+      "bright": -3.4499999999999975,
+      "noise": -20.25,
+      "blur": -12.2,
+      "lowres": -8.750000000000002,
+      "jpeg": -10.499999999999998
+    },
+    "leakage_seen_minus_unseen_pp": 12.257068293929517
+  },
+  "selected": {
+    "name": "DeepFER-CNN + augmentation",
+    "arch": "deepfer_cnn",
+    "kind": "cnn",
+    "image_size": 48,
+    "best_epoch": 15,
+    "params_trainable": 1174439,
+    "ci": {
+      "accuracy": {
+        "point": 0.6354373054061704,
+        "low": 0.6243985281630342,
+        "high": 0.6463345598641381
+      },
+      "macro_f1": {
+        "point": 0.5385251537603819,
+        "low": 0.5234540614348058,
+        "high": 0.5528870796281597
+      }
+    }
+  },
+  "leakage": {
+    "seen_n": 491,
+    "clean_n": 6575,
+    "pool_duplicates": 542,
+    "seen_rate": 0.07670534956127936,
+    "seen_minus_unseen_pp": 12.257068293929517
+  },
+  "models": [
+    {
+      "model": "Majority (happy)",
+      "family": "baseline",
+      "params": "0",
+      "val_acc": 0.2558,
+      "val_macro_f1": 0.0582,
+      "test_acc": 0.2583,
+      "test_macro_f1": 0.0586,
+      "test_weighted_f1": 0.106,
+      "test_clean_acc": 0.2683,
+      "test_clean_macro_f1": 0.0604
+    },
+    {
+      "model": "HOG + LinearSVC",
+      "family": "classical",
+      "params": "6.3k",
+      "val_acc": 0.4427,
+      "val_macro_f1": 0.3444,
+      "test_acc": 0.465,
+      "test_macro_f1": 0.3664,
+      "test_weighted_f1": 0.4411,
+      "test_clean_acc": 0.4546,
+      "test_clean_macro_f1": 0.3521
+    },
+    {
+      "model": "DeepFER-CNN, no augmentation",
+      "family": "CNN (ablation)",
+      "params": "1.17M",
+      "val_acc": 0.5994,
+      "val_macro_f1": 0.4951,
+      "test_acc": 0.6057,
+      "test_macro_f1": 0.4952,
+      "test_weighted_f1": 0.5923,
+      "test_clean_acc": 0.5979,
+      "test_clean_macro_f1": 0.4844
+    },
+    {
+      "model": "DeepFER-CNN + augmentation",
+      "family": "CNN (from scratch)",
+      "params": "1.17M",
+      "val_acc": 0.6226,
+      "val_macro_f1": 0.5146,
+      "test_acc": 0.6354,
+      "test_macro_f1": 0.5385,
+      "test_weighted_f1": 0.6229,
+      "test_clean_acc": 0.6269,
+      "test_clean_macro_f1": 0.5115
+    },
+    {
+      "model": "MobileNetV3-Small, linear probe",
+      "family": "transfer (frozen)",
+      "params": "149.5k / 1.08M",
+      "val_acc": 0.3999,
+      "val_macro_f1": 0.3134,
+      "test_acc": 0.3932,
+      "test_macro_f1": 0.306,
+      "test_weighted_f1": 0.3697,
+      "test_clean_acc": 0.3915,
+      "test_clean_macro_f1": 0.301
+    },
+    {
+      "model": "MobileNetV3-Small, fine-tuned",
+      "family": "transfer (fine-tuned)",
+      "params": "915.8k / 1.08M",
+      "val_acc": 0.5236,
+      "val_macro_f1": 0.4323,
+      "test_acc": 0.5338,
+      "test_macro_f1": 0.4478,
+      "test_weighted_f1": 0.5202,
+      "test_clean_acc": 0.5278,
+      "test_clean_macro_f1": 0.4317
+    },
+    {
+      "model": "Ensemble: CNN + MobileNet (TTA)",
+      "family": "ensemble",
+      "params": "2.25M total",
+      "val_acc": 0.6147,
+      "val_macro_f1": 0.5051,
+      "test_acc": 0.6255,
+      "test_macro_f1": 0.531,
+      "test_weighted_f1": 0.6123,
+      "test_clean_acc": 0.6178,
+      "test_clean_macro_f1": 0.5115
+    }
+  ],
+  "environment": {
+    "python": "3.13.5",
+    "torch": "2.14.1+cu130",
+    "device": "cuda",
+    "cuda_available": true,
+    "cpu_threads": 8,
+    "gpu": "NVIDIA GeForce RTX 5060",
+    "gpu_memory_gb": 8.5
+  },
+  "runtime_minutes": 17.8
+}

@@ -1,0 +1,9 @@
+rel_path,true,pred,confidence,correct
+data/fer2013/validation/happy/14516.jpg,happy,happy,0.9929166436195374,True
+data/fer2013/validation/neutral/6502.jpg,neutral,neutral,0.9841673374176025,True
+data/fer2013/validation/surprise/27803.jpg,surprise,surprise,0.9954044818878174,True
+data/fer2013/validation/sad/13027.jpg,sad,sad,0.8088979721069336,True
+data/fer2013/validation/fear/12259.jpg,fear,happy,0.985575795173645,False
+data/fer2013/validation/sad/2539.jpg,sad,happy,0.9730067253112793,False
+data/fer2013/validation/angry/7589.jpg,angry,happy,0.9177467823028564,False
+data/fer2013/validation/disgust/33209.jpg,disgust,angry,0.8339794278144836,False

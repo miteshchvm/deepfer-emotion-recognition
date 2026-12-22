@@ -1,0 +1,265 @@
+{
+  "dataset": {
+    "total": 35887,
+    "n_classes": 7,
+    "official_train": 28821,
+    "official_test": 7066,
+    "corrupt_files": 0,
+    "dimensions": {
+      "48x48": 35887
+    },
+    "colour_mode": "L (8-bit grayscale)",
+    "pixel_mean_median": 129.5377655029297,
+    "pixel_mean_min": 0.0,
+    "pixel_mean_max": 247.95399475097656,
+    "pixel_std_median": 53.66871643066406,
+    "class_counts": [
+      {
+        "label": "angry",
+        "train (official)": 3993,
+        "test (official)": 960,
+        "total": 4953,
+        "share": 0.13801655195474685
+      },
+      {
+        "label": "disgust",
+        "train (official)": 436,
+        "test (official)": 111,
+        "total": 547,
+        "share": 0.01524228829381113
+      },
+      {
+        "label": "fear",
+        "train (official)": 4103,
+        "test (official)": 1018,
+        "total": 5121,
+        "share": 0.14269791289324826
+      },
+      {
+        "label": "happy",
+        "train (official)": 7164,
+        "test (official)": 1825,
+        "total": 8989,
+        "share": 0.25048067545350683
+      },
+      {
+        "label": "neutral",
+        "train (official)": 4982,
+        "test (official)": 1216,
+        "total": 6198,
+        "share": 0.17270878033828405
+      },
+      {
+        "label": "sad",
+        "train (official)": 4938,
+        "test (official)": 1139,
+        "total": 6077,
+        "share": 0.1693370858528158
+      },
+      {
+        "label": "surprise",
+        "train (official)": 3205,
+        "test (official)": 797,
+        "total": 4002,
+        "share": 0.11151670521358709
+      }
+    ],
+    "class_imbalance_ratio": 16.43327239488117,
+    "imb_max": "happy",
+    "imb_min": "disgust",
+    "duplicates": {
+      "total_files": 35887,
+      "train_files": 28821,
+      "test_files": 7066,
+      "unique_md5": 34034,
+      "duplicate_files": 3369,
+      "duplicate_groups": 1516,
+      "duplicate_rate": 0.09387800596316215,
+      "redundant_copies": 1853,
+      "redundant_rate": 0.05163429654192326,
+      "cross_split_groups": 510,
+      "conflicting_label_groups": 57,
+      "train_pool_unique": 27560,
+      "train_removed_by_dedupe": 1261,
+      "test_exact_seen_in_train": 542,
+      "test_exact_seen_rate": 0.07670534956127936,
+      "test_clean_n": 6524,
+      "test_internal_duplicate_files": 159,
+      "test_unique_md5": 6984,
+      "seen_by_class": [
+        {
+          "label": "angry",
+          "n": 960,
+          "seen": 63,
+          "seen_rate": 0.065625
+        },
+        {
+          "label": "disgust",
+          "n": 111,
+          "seen": 26,
+          "seen_rate": 0.23423423423423423
+        },
+        {
+          "label": "fear",
+          "n": 1018,
+          "seen": 96,
+          "seen_rate": 0.09430255402750491
+        },
+        {
+          "label": "happy",
+          "n": 1825,
+          "seen": 68,
+          "seen_rate": 0.03726027397260274
+        },
+        {
+          "label": "neutral",
+          "n": 1216,
+          "seen": 28,
+          "seen_rate": 0.023026315789473683
+        },
+        {
+          "label": "sad",
+          "n": 1139,
+          "seen": 50,
+          "seen_rate": 0.043898156277436345
+        },
+        {
+          "label": "surprise",
+          "n": 797,
+          "seen": 211,
+          "seen_rate": 0.26474278544542035
+        }
+      ]
+    },
+    "near_duplicates": {
+      "counts": {
+        "0": 588,
+        "1": 689,
+        "2": 849,
+        "3": 1081,
+        "4": 1416,
+        "5": 1817,
+        "6": 2324
+      },
+      "rates": {
+        "0": 0.08321539767902632,
+        "1": 0.09750919898103595,
+        "2": 0.12015284460798188,
+        "3": 0.1529861307670535,
+        "4": 0.20039626379847156,
+        "5": 0.2571469006510048,
+        "6": 0.32889895273138975
+      },
+      "same_label_rate": {
+        "0": 0.95578231292517,
+        "1": 0.9172714078374455,
+        "2": 0.872791519434629,
+        "3": 0.7992599444958371,
+        "4": 0.7139830508474576,
+        "5": 0.6411667583929554,
+        "6": 0.5778829604130808
+      },
+      "median_nn_dist": 8.0,
+      "note": "dHash is coarse at 48x48; used as supporting sensitivity evidence only."
+    },
+    "brightness": {
+      "train_mean": 129.2823150981114,
+      "test_mean": 129.80332540905647,
+      "min": 0.0,
+      "max": 247.95399475097656,
+      "dark_share_lt60": 0.0197564577702232,
+      "bright_share_gt200": 0.013681834647643994
+    }
+  },
+  "splits": {
+    "train": 24804,
+    "val": 2756,
+    "test": 7066,
+    "test_clean": 6575,
+    "val_fraction": 0.1,
+    "seed": 42,
+    "train_removed_duplicates": 1261,
+    "table": [
+      {
+        "emotion": "angry",
+        "train": 3458,
+        "validation": 384,
+        "test": 960,
+        "test_seen": 53,
+        "test_clean": 907,
+        "class_weight": 0.44626012444496155,
+        "test_clean_share": 0.12836116614774978
+      },
+      {
+        "emotion": "disgust",
+        "train": 341,
+        "validation": 38,
+        "test": 111,
+        "test_seen": 24,
+        "test_clean": 87,
+        "class_weight": 4.525417804718018,
+        "test_clean_share": 0.012312482309651854
+      },
+      {
+        "emotion": "fear",
+        "train": 3520,
+        "validation": 391,
+        "test": 1018,
+        "test_seen": 81,
+        "test_clean": 937,
+        "class_weight": 0.4383998513221741,
+        "test_clean_share": 0.13260684970280215
+      },
+      {
+        "emotion": "happy",
+        "train": 6342,
+        "validation": 705,
+        "test": 1825,
+        "test_seen": 61,
+        "test_clean": 1764,
+        "class_weight": 0.24332505464553833,
+        "test_clean_share": 0.24964619303707897
+      },
+      {
+        "emotion": "neutral",
+        "train": 4382,
+        "validation": 487,
+        "test": 1216,
+        "test_seen": 28,
+        "test_clean": 1188,
+        "class_weight": 0.3521605432033539,
+        "test_clean_share": 0.16812906878007358
+      },
+      {
+        "emotion": "sad",
+        "train": 4348,
+        "validation": 483,
+        "test": 1139,
+        "test_seen": 48,
+        "test_clean": 1091,
+        "class_weight": 0.3549143075942993,
+        "test_clean_share": 0.1544013586187376
+      },
+      {
+        "emotion": "surprise",
+        "train": 2413,
+        "validation": 268,
+        "test": 797,
+        "test_seen": 196,
+        "test_clean": 601,
+        "class_weight": 0.6395223736763,
+        "test_clean_share": 0.08505519388621569
+      }
+    ],
+    "class_weights": {
+      "angry": 0.44626012444496155,
+      "disgust": 4.525417804718018,
+      "fear": 0.4383998513221741,
+      "happy": 0.24332505464553833,
+      "neutral": 0.3521605432033539,
+      "sad": 0.3549143075942993,
+      "surprise": 0.6395223736763
+    }
+  },
+  "source": "Section 2 of the notebook; the same values are in models/results.json"
+}

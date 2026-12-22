@@ -1,0 +1,8 @@
+model,family,params,val_acc,val_macro_f1,test_acc,test_macro_f1,test_weighted_f1,test_clean_acc,test_clean_macro_f1
+Majority (happy),baseline,0,0.2558,0.0582,0.2583,0.0586,0.106,0.2683,0.0604
+HOG + LinearSVC,classical,6.3k,0.4427,0.3444,0.465,0.3664,0.4411,0.4546,0.3521
+"DeepFER-CNN, no augmentation",CNN (ablation),1.17M,0.5994,0.4951,0.6057,0.4952,0.5923,0.5979,0.4844
+DeepFER-CNN + augmentation,CNN (from scratch),1.17M,0.6226,0.5146,0.6354,0.5385,0.6229,0.6269,0.5115
+"MobileNetV3-Small, linear probe",transfer (frozen),149.5k / 1.08M,0.3999,0.3134,0.3932,0.306,0.3697,0.3915,0.301
+"MobileNetV3-Small, fine-tuned",transfer (fine-tuned),915.8k / 1.08M,0.5236,0.4323,0.5338,0.4478,0.5202,0.5278,0.4317
+Ensemble: CNN + MobileNet (TTA),ensemble,2.25M total,0.6147,0.5051,0.6255,0.531,0.6123,0.6178,0.5115

@@ -1,0 +1,5 @@
+file,true,pred,confidence
+data/demo/sample_crops/happy_14516.jpg,happy,happy,0.9929166436195374
+data/demo/sample_crops/neutral_6502.jpg,neutral,neutral,0.9841673374176025
+data/demo/sample_crops/surprise_27803.jpg,surprise,surprise,0.9954044818878174
+data/demo/sample_crops/sad_13027.jpg,sad,sad,0.8088979721069336

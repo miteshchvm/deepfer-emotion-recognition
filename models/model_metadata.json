@@ -1,0 +1,196 @@
+{
+  "model_name": "DeepFER: DeepFER-CNN + augmentation",
+  "version": "1.0.0",
+  "task": "7-class facial emotion recognition from 48x48 grayscale face crops",
+  "classes": [
+    "angry",
+    "disgust",
+    "fear",
+    "happy",
+    "neutral",
+    "sad",
+    "surprise"
+  ],
+  "architecture": {
+    "arch": "deepfer_cnn",
+    "kind": "cnn",
+    "image_size": 48,
+    "params_total": 1174439,
+    "params_trainable": 1174439,
+    "tta": [
+      "id",
+      "flip"
+    ],
+    "best_epoch": 15
+  },
+  "preprocessing": {
+    "grayscale": true,
+    "resize": 48,
+    "channels": 1,
+    "normalisation": "[-1,1] (mean=std=0.5)",
+    "train_augmentation": "flip, affine +-10deg/8%/scale 0.92-1.08, brightness/contrast 0.25, random erasing 0.2"
+  },
+  "training": {
+    "dataset": "FER2013 (course Google Drive, accessed 2026-12-21)",
+    "train_images": 24804,
+    "val_images": 2756,
+    "test_images": 7066,
+    "seed": 42,
+    "batch_size": 128,
+    "epochs": 15,
+    "optimizer": "AdamW",
+    "label_smoothing": 0.05,
+    "selection_metric": "validation macro-F1 (with flip TTA)",
+    "loss": "cross-entropy (unweighted)"
+  },
+  "metrics": {
+    "validation": {
+      "n": 2756,
+      "accuracy": 0.6226415094339622,
+      "balanced_accuracy": 0.520887897245125,
+      "macro_precision": 0.519675677850972,
+      "macro_recall": 0.520887897245125,
+      "macro_f1": 0.5145790659426565,
+      "weighted_precision": 0.6095432818311793,
+      "weighted_recall": 0.6226415094339622,
+      "weighted_f1": 0.6099727392406497,
+      "log_loss": 0.9810522585365952,
+      "ece": 0.019382155690942343,
+      "mean_confidence": 0.6177711080278557,
+      "top2_accuracy": 0.818577648766328,
+      "accuracy_when_confident_80": 0.9287598944591029,
+      "coverage_when_confident_80": 0.27503628447024675
+    },
+    "test_full": {
+      "n": 7066,
+      "accuracy": 0.6354373054061704,
+      "balanced_accuracy": 0.5378505935807525,
+      "macro_precision": 0.6697391010431656,
+      "macro_recall": 0.5378505935807525,
+      "macro_f1": 0.5385251537603819,
+      "weighted_precision": 0.6368092170491026,
+      "weighted_recall": 0.6354373054061704,
+      "weighted_f1": 0.622871408789923,
+      "log_loss": 0.9623449194342726,
+      "ece": 0.015455119524803801,
+      "mean_confidence": 0.624601072118534,
+      "top2_accuracy": 0.820407585621285,
+      "accuracy_when_confident_80": 0.9357390014829461,
+      "coverage_when_confident_80": 0.2863005943956977
+    },
+    "test_clean": {
+      "n": 6575,
+      "accuracy": 0.6269201520912547,
+      "balanced_accuracy": 0.5193576002167495,
+      "macro_precision": 0.5183530468066043,
+      "macro_recall": 0.5193576002167495,
+      "macro_f1": 0.5115393383353474,
+      "weighted_precision": 0.6142365629783345,
+      "weighted_recall": 0.6269201520912547,
+      "weighted_f1": 0.6127814616768549,
+      "log_loss": 0.9794079599683269,
+      "ece": 0.014885024729790346,
+      "mean_confidence": 0.6217322476417846,
+      "top2_accuracy": 0.8141444866920152,
+      "accuracy_when_confident_80": 0.9330814894765246,
+      "coverage_when_confident_80": 0.28182509505703424
+    },
+    "seen_vs_unseen": {
+      "seen_n": 491,
+      "unseen_n": 6575,
+      "seen_acc": 0.7494908350305499,
+      "unseen_acc": 0.6269201520912547
+    },
+    "ensemble_test": {
+      "n": 7066,
+      "accuracy": 0.6255307104443816,
+      "balanced_accuracy": 0.5282151638488878,
+      "macro_precision": 0.6633938820497904,
+      "macro_recall": 0.5282151638488878,
+      "macro_f1": 0.5309894864304613,
+      "weighted_precision": 0.6277197809240598,
+      "weighted_recall": 0.6255307104443816,
+      "weighted_f1": 0.6122841518867238,
+      "log_loss": 1.0401184767206528,
+      "ece": 0.0905948855571223,
+      "mean_confidence": 0.5372796321249265,
+      "top2_accuracy": 0.8037078969714124,
+      "accuracy_when_confident_80": 0.962432915921288,
+      "coverage_when_confident_80": 0.15822247381828475
+    },
+    "ensemble_clean_test": {
+      "n": 6575,
+      "accuracy": 0.6177946768060837,
+      "balanced_accuracy": 0.512558311263047,
+      "macro_precision": 0.6551240948070884,
+      "macro_recall": 0.512558311263047,
+      "macro_f1": 0.5114624046229512,
+      "weighted_precision": 0.6186230626858517,
+      "weighted_recall": 0.6177946768060837,
+      "weighted_f1": 0.6036398826274126,
+      "log_loss": 1.0538000003558625,
+      "ece": 0.08546626922295573,
+      "mean_confidence": 0.5343894488911212,
+      "top2_accuracy": 0.7966539923954372,
+      "accuracy_when_confident_80": 0.9637254901960784,
+      "coverage_when_confident_80": 0.15513307984790875
+    },
+    "confidence_intervals_95": {
+      "accuracy": [
+        0.6243985281630342,
+        0.6463345598641381
+      ],
+      "macro_f1": [
+        0.5234540614348058,
+        0.5528870796281597
+      ]
+    }
+  },
+  "environment": {
+    "python": "3.13.5",
+    "torch": "2.14.1+cu130",
+    "device": "cuda",
+    "cuda_available": true,
+    "cpu_threads": 8,
+    "gpu": "NVIDIA GeForce RTX 5060",
+    "gpu_memory_gb": 8.5
+  },
+  "files": {
+    "best_model": "models/best_model.pt",
+    "deepfer_cnn": "models/deepfer_cnn.pt",
+    "mobilenet_finetune": "models/mobilenet_finetune.pt",
+    "mobilenet_probe": "models/mobilenet_probe.pt",
+    "results": "models/results.json",
+    "test_predictions": "models/test_predictions.csv",
+    "face_detector": "OpenCV 4.11 Haar cascade (haarcascade_frontalface_default.xml, bundled)",
+    "inference": "src/deepfer/infer.py \u00b7 scripts/predict_example.py \u00b7 scripts/serve_demo.py"
+  },
+  "intended_use": "Educational capstone and research baseline for 7-class facial-expression classification on FER2013-style 48x48 face crops; local demo and real-time prototype.",
+  "out_of_scope": [
+    "clinical or mental-health diagnosis",
+    "emotion-based decisions about people (hiring, credit, policing, education)",
+    "surveillance or identity recognition",
+    "production deployment without further validation and governance"
+  ],
+  "limitations": [
+    "FER2013 is small, noisy and web-scraped; labels are crowd-sourced and contain errors.",
+    "7.67% of the official test images have an exact duplicate in the training pool; full-test accuracy is inflated relative to the clean-test estimate.",
+    "No demographic labels: fairness across age, gender and ethnicity is unmeasured.",
+    "Predictions are estimates of posed facial expression, not measurements of internal emotional state.",
+    "Haar-cascade face detection handles frontal faces only and can produce false positives.",
+    "Robustness is assessed with synthetic perturbations on cropped faces only; real-world conditions are harder.",
+    "Single training run per architecture (seed 42); no multi-seed or cross-validated variance estimate."
+  ],
+  "ethics": "Consent, disclosure, no automated decisions about people, no image retention by default, local/on-device processing where possible, disaggregated evaluation before any deployment.",
+  "author": "Mitesh Chavan",
+  "date": "December 2026",
+  "github": "https://github.com/miteshchvm/deepfer-emotion-recognition",
+  "video": "link to be added",
+  "dataset": {
+    "source": "AlmaBetter Module 11 project brief (Project ID 99), Google Drive file 1WxFwPgUTPHAIgXHVuPntH9pXQGiKda6F; public FER2013 (Goodfellow et al., 2013; Kaggle)",
+    "access_date": "2026-12-21",
+    "files": 35887,
+    "classes": 7,
+    "image_size": "48x48 grayscale JPEG"
+  }
+}

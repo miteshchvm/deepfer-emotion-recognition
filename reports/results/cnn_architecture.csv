@@ -1,0 +1,7 @@
+block,params,output_channels
+Stem: Conv 3×3×32 ×2 + BN + ReLU + MaxPool + Dropout2d,9632,32
+Block 2: Conv 3×3×64 ×2 + BN + ReLU + MaxPool + Dropout2d,55552,64
+Block 3: Conv 3×3×128 ×2 + BN + ReLU + MaxPool + Dropout2d,221696,128
+Block 4: Conv 3×3×256 ×2 + BN + ReLU + MaxPool + Dropout2d,885760,256
+Head: AdaptiveAvgPool → Dropout(0.35) → Linear(256→7),1799,7
+Total,1174439,7

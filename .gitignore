@@ -1,0 +1,36 @@
+# --- virtual environments & caches (rebuildable) ---
+.venv/
+.cache/
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+.jupyter/ipython/
+
+# --- dataset without a clear licence, see data/README.md ---
+data/fer2013/
+
+# --- scratch, temporary and rebuildable preview artefacts ---
+_scratch/
+scripts/_tmp/
+slides/_preview/
+reports/_preview/
+*-report-chrome-*/
+*.log
+*.tmp
+
+# --- OS / editor noise ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# --- runtime / temp artefacts ---
+torchinductor_*/
+tmp*.json
+
+
+# demo images made from FER2013 (not published)
+data/demo/group_scene_*
+data/demo/sample_crops/
